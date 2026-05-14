@@ -60,6 +60,16 @@ const BtcpayPaymentComponent = dynamic(
   }
 );
 
+const PaystackPaymentComponent = dynamic(
+  () =>
+    import("@calcom/web/components/apps/paystack/PaystackPaymentComponent").then(
+      (m) => m.PaystackPaymentComponent
+    ),
+  {
+    ssr: false,
+  }
+);
+
 const PaymentPage: FC<PaymentPageProps> = (props) => {
   const { t, i18n } = useLocale();
   const [is24h, setIs24h] = useState(isBrowserLocale24h());
@@ -170,6 +180,15 @@ const PaymentPage: FC<PaymentPageProps> = (props) => {
                   )}
                   {props.payment.appId === "btcpayserver" && !props.payment.success && (
                     <BtcpayPaymentComponent payment={props.payment} paymentPageProps={props} />
+                  )}
+                  {props.payment.appId === "paystack" && !props.payment.success && (
+                    <PaystackPaymentComponent
+                      payment={props.payment}
+                      bookingUid={props.booking.uid}
+                      bookingTitle={eventName}
+                      amount={props.payment.amount}
+                      currency={props.payment.currency}
+                    />
                   )}
                   {props.payment.refunded && (
                     <div className="mt-4 text-center text-default dark:text-gray-300">{t("refunded")}</div>
